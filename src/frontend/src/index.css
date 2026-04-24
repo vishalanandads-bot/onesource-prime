@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Lora";
+    --font-body: "Inter";
+    --font-mono: monospace;
+    --radius: 0.625rem;
+
+    --background: 0.98 0.008 230;
+    --foreground: 0.2 0.02 250;
+    --card: 1.0 0.004 230;
+    --card-foreground: 0.2 0.02 250;
+    --popover: 1.0 0.004 230;
+    --popover-foreground: 0.2 0.02 250;
+
+    --primary: 0.3 0.14 290;
+    --primary-foreground: 0.98 0.005 290;
+
+    --secondary: 0.96 0.012 230;
+    --secondary-foreground: 0.28 0.018 250;
+    --muted: 0.94 0.008 230;
+    --muted-foreground: 0.52 0.01 250;
+
+    --accent: 0.58 0.22 60;
+    --accent-foreground: 0.98 0.005 60;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    --border: 0.9 0.008 230;
+    --input: 0.92 0.008 230;
+    --ring: 0.3 0.14 290;
+
+    --chart-1: 0.58 0.22 60;
+    --chart-2: 0.65 0.18 155;
+    --chart-3: 0.55 0.18 190;
+    --chart-4: 0.72 0.15 40;
+    --chart-5: 0.42 0.14 280;
+
+    --sidebar: 0.3 0.14 290;
+    --sidebar-foreground: 0.98 0.005 290;
+    --sidebar-primary: 0.58 0.22 60;
+    --sidebar-primary-foreground: 0.3 0.14 290;
+    --sidebar-accent: 0.96 0.012 230;
+    --sidebar-accent-foreground: 0.28 0.018 250;
+    --sidebar-border: 0.9 0.008 230;
+    --sidebar-ring: 0.58 0.22 60;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fade-in-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .fade-in-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.18 0.09 260 / 0.96) 0%,
+      oklch(0.22 0.1 270 / 0.88) 50%,
+      oklch(0.28 0.08 255 / 0.82) 100%
+    );
+  }
+
+  .card-hover {
+    @apply transition-smooth hover:shadow-elevated hover:-translate-y-1;
+  }
+
+  .section-alt {
+    background-color: oklch(0.965 0.006 230);
+  }
+
+  .navy-section {
+    background-color: oklch(0.22 0.1 270);
+    color: oklch(0.96 0.005 250);
+  }
+
+  .accent-text {
+    color: oklch(var(--accent));
+  }
+
+  .accent-bg {
+    background-color: oklch(var(--accent));
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-body font-semibold text-sm transition-smooth;
+    background-color: oklch(var(--accent));
+    color: oklch(0.14 0.02 60);
+  }
+  .btn-primary:hover {
+    background-color: oklch(0.52 0.24 58);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px oklch(0.58 0.22 60 / 0.35);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-body font-semibold text-sm transition-smooth border-2;
+    border-color: oklch(0.98 0.005 230 / 0.7);
+    color: oklch(0.98 0.005 230);
+    background: transparent;
+  }
+  .btn-outline:hover {
+    background-color: oklch(0.98 0.005 230 / 0.1);
+    border-color: oklch(0.98 0.005 230);
+  }
+
+  .nav-link {
+    @apply text-sm font-medium transition-smooth relative;
+    color: oklch(0.96 0.005 250);
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: oklch(var(--accent));
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+  .nav-link:hover {
+    color: oklch(var(--accent));
+  }
+
+  .nav-link-dark {
+    @apply text-sm font-medium transition-smooth relative;
+    color: oklch(0.3 0.02 250);
+  }
+  .nav-link-dark::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: oklch(var(--accent));
+    transition: width 0.3s ease;
+  }
+  .nav-link-dark:hover::after {
+    width: 100%;
+  }
+  .nav-link-dark:hover {
+    color: oklch(var(--accent));
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.7s ease-out forwards;
+  }
+
+  .animate-fade-in-left {
+    animation: fadeInLeft 0.6s ease-out forwards;
+  }
+
+  .delay-100 {
+    animation-delay: 0.1s;
+  }
+  .delay-200 {
+    animation-delay: 0.2s;
+  }
+  .delay-300 {
+    animation-delay: 0.3s;
+  }
+  .delay-400 {
+    animation-delay: 0.4s;
+  }
+  .delay-500 {
+    animation-delay: 0.5s;
+  }
+  .delay-600 {
+    animation-delay: 0.6s;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "overview": "OneSource Prime is a professional corporate staffing and recruiting consulting website for a digital talent placement company based in Purnea, Bihar. The site features a full single-page layout with all key sections: sticky navbar, hero, about with animated stats, services grid, industries, why choose us, how it works, testimonials, CTA banner, contact form, and footer — all in a clean navy and orange corporate aesthetic.",
+  "features": [
+    "Sticky navbar with transparent-to-solid scroll transition and mobile hamburger menu",
+    "Full-viewport hero with dual CTA buttons (Find Talent, Find a Job)",
+    "About section with animated stat counters (500+ placements, 50+ clients)",
+    "4-card services grid with hover lift animations",
+    "6-industry icon grid (IT, Finance, Healthcare, Retail, Manufacturing, Education)",
+    "Why Choose Us 5-point value proposition",
+    "3-step How It Works process",
+    "Testimonials carousel with 3 client reviews",
+    "CTA banner with Get in Touch button",
+    "Contact form with validation and address block",
+    "Footer with quick links, services, contact info, and social icons"
+  ],
+  "category": "corporate-website",
+  "tags": [
+    "staffing",
+    "recruiting",
+    "hr-services",
+    "corporate",
+    "landing-page",
+    "single-page",
+    "b2b"
+  ],
+  "last_updated": "2026-04-24T10:45:26.621Z"
+}
